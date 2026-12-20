@@ -15,7 +15,8 @@ O piloto será lançado com **todas as funcionalidades do minimundo**, exceto "I
 
 ## Etapa 1 — Base do app (spec 001)
 
-- [x] Monorepo com `web/` (Next.js) e `api/` (FastAPI), Docker Compose para o ambiente local.
+- [x] Monorepo com `web/` (Next.js) e `api/` (FastAPI), Docker Compose para o ambiente local (pastas renomeadas em
+  2026-12-20 para `system-terreo-app-frontend/` e `system-terreo-app-backend/`).
 - [x] PWA instalável com os ícones do kit, tema claro, escuro e alto contraste, três idiomas, navegação por perfil.
 - [x] Camada de serviços tipados com dados locais (trocável pela API).
 - [x] Painel de desenvolvimento: andamento, backlog, changelog, commits e documentos.
@@ -28,7 +29,10 @@ O piloto será lançado com **todas as funcionalidades do minimundo**, exceto "I
   abrir o WhatsApp pelos contatos.
 - [ ] Conferir com o síndico os números das concessionárias nos contatos (Light, Naturgy e Águas do Rio são exemplos)
   e cadastrar o número real da portaria antes do lançamento.
-- [ ] Conferir a licença do desenho do mascote (sabiá) antes do lançamento, como avisa o kit da marca.
+- [ ] Trocar o **Root directory** do Worker `terreo` no painel do Cloudflare de `web` para
+  `system-terreo-app-frontend` antes da próxima publicação.
+- [ ] Na VPS (`~/terreo`): trazer as pastas renomeadas e baixar o Redis 8.12.2 (`pull redis` e `up -d redis`).
+- [ ] Corrigir o teste instável de emergência (`emergency.test.ts`): mensagens com o mesmo horário empatam na ordem.
 
 ## Etapa 2 — Telas com dados locais (Proposta)
 
@@ -45,11 +49,14 @@ Ordem sugerida, uma spec por grupo:
 - [x] Segurança (spec 005): botão de emergência (segurar 3 s, tela cheia na portaria de plantão, "Estou indo",
   cancelar, resolver, repetição em 2 min, contato de emergência avisado, "SOS" pelo WhatsApp simulado), alerta geral
   (tela cheia, grupo e privado de todos, encerrar), contatos importantes e histórico de 90 dias.
-- [ ] Participação (spec 006, especificada, plano e tarefas prontos; implementar): sugestões, melhorias, avisar
-  problema, barulho anônimo, prestadores, comércio, pesquisa de satisfação.
+- [ ] **App nativo e identidade Portal (spec 007, especificada e esclarecida; plano em revisão)**: pacote comum
+  `@terreo/core`, PWA com a identidade nova, app Expo para iOS e Android com tudo das specs 001–005, notificações do
+  celular, câmera, ditado, sem internet, demonstração e builds para teste interno.
+- [ ] Participação (spec 006, **pausada**; replanejar depois da spec 007 para os dois clientes): sugestões, melhorias,
+  avisar problema, barulho anônimo, prestadores, comércio, pesquisa de satisfação.
 - [ ] Administração: mudanças e obras, edição da escala e rodízio de folgas (depende do síndico), controle ou chave, advertências, prestação de contas, resumo do mês, lembretes,
   perguntas frequentes, apartamento disponível.
-- [ ] Acessibilidade: tamanho de letra, contraste, leitura em voz alta, legendas, VLibras.
+- [ ] Acessibilidade: tamanho de letra, contraste, leitura em voz alta, legendas, VLibras (e Libras no app nativo).
 
 ## Etapa 3 — API e integrações (Proposta)
 
@@ -71,4 +78,6 @@ Ordem sugerida, uma spec por grupo:
   exposto numa sessão local em 2026-11-17, senha do banco e qualquer chave criada até lá).
 
 - [ ] VPS com Docker Compose e Caddy, backups.
+- [ ] App nas lojas públicas (App Store e Google Play): ficha, política de privacidade e revisão; pedir à Apple o
+  "alerta crítico" para a emergência tocar mesmo no silencioso.
 - [ ] Cadastro do Edifício Taquaretinga, vídeo curto de instalação e lançamento.

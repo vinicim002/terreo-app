@@ -2,11 +2,13 @@
 
 ## Stack
 
-Decidida em 2026-11-15. As versões exatas são registradas quando cada parte for instalada.
+Decidida em 2026-11-15. As versões exatas são registradas quando cada parte for instalada. Em 2026-12-20
+(constituição 2.0.0) entrou um segundo cliente, o app nativo, ainda em planejamento (spec 007).
 
 | Camada | Escolha |
 |---|---|
 | Interface | Next.js (App Router) com TypeScript, como PWA instalável |
+| App nativo (planejado) | Expo (React Native) para iOS e Android, publicado pelo EAS; regras, textos e cores num pacote comum com o PWA |
 | Estilo e componentes | Tailwind CSS e shadcn/ui, ícones lucide |
 | Idiomas | next-intl, com português, inglês e espanhol desde o início |
 | Testes da interface | Vitest (componentes e serviços) e Playwright (fluxos em tela de celular) |
@@ -126,8 +128,12 @@ internet). Arte do Twemoji sob CC BY 4.0, com crédito nos Ajustes e no README.
 
 ## Identidade visual
 
-- Kit da marca: laranja `#E8590C`, branco `#FFFFFF`, marrom `#7A4E35` e creme `#F4EEE2`; mascote sabiá-laranjeira;
-  nome e títulos em Plus Jakarta Sans, peso 800.
+- **Identidade nova "Portal" (2026-12-20)**: símbolo do T em forma de portal, sem mascote; laranja `#E8590C`,
+  petróleo `#102F35`, menta `#B7DAD3`, marfim `#F7F5EF`, branco e laranja escuro `#B83D05` (botões com texto branco e
+  links, contraste AA); Plus Jakarta Sans. Ela substitui o kit do sabiá e será aplicada na spec 007. **Até lá**, as telas
+  ainda seguem o kit antigo descrito abaixo.
+- Kit antigo (em uso até a spec 007): laranja `#E8590C`, branco `#FFFFFF`, marrom `#7A4E35` e creme `#F4EEE2`; mascote
+  sabiá-laranjeira; nome e títulos em Plus Jakarta Sans, peso 800.
 - O laranja exato (`#E8590C`) vai no ícone do app, nos quadrados dos ícones, no mascote e em faixas grandes. Com
   texto branco ele tem contraste 3,58, abaixo do mínimo de leitura (4,5); por isso botões e textos usam o mesmo laranja
   mais escuro, `#C2410C` (5,18). Fundos secundários são creme com texto marrom.

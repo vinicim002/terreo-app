@@ -2,6 +2,36 @@
 
 Registro diário do que foi adicionado, alterado e removido no projeto. A entrada mais recente fica no topo.
 
+## 2026-12-20
+
+### Adicionado
+
+- Decisão de transformar o Térreo também num **aplicativo nativo para iOS e Android** (Expo), mantendo o PWA para quem
+  não instala. A constituição passou para a versão 2.0.0: dois clientes, regras e textos num pacote comum, sessão do
+  app no armazenamento seguro do aparelho, testes de ponta a ponta também no app e publicação pelo EAS.
+- Spec 007 (`specs/007-app-nativo/`) especificada e esclarecida: o app terá tudo das specs 001 a 005 nos três perfis,
+  com dados no aparelho (como o PWA hoje), notificações do celular (emergência com som, código de entrega nunca na
+  tela bloqueada), câmera, ditado, uso sem internet, desbloqueio opcional por Face ID ou digital, celular na vertical
+  e distribuição só para teste interno até o piloto. Libras no app fica para depois. Modelo de dados, contratos do
+  pacote comum e das notificações e a pesquisa das versões atuais (Expo SDK 58) prontos; o plano aguarda revisão.
+- Nova identidade visual **"Portal"**: símbolo do T em forma de portal, sem mascote; laranja, petróleo, menta, marfim e
+  laranja escuro para botões e links, todos com contraste AA conferido. Será aplicada ao PWA e ao app na spec 007.
+- Documentação das bibliotecas pelo Context7 (MCP do projeto) e regra de pesquisar referências de layout de aplicativos
+  (Mobbin, Page Flows, Dribbble, Behance, Pinterest) antes de desenhar telas.
+
+### Alterado
+
+- As pastas do projeto passaram a se chamar `system-terreo-app-frontend/` (antes `web/`) e
+  `system-terreo-app-backend/` (antes `api/`); comandos, Docker Compose, publicação e documentação foram ajustados.
+- Correções de segurança nas dependências: `npm audit` sem nenhuma vulnerabilidade (Serwist 9.6, Lighthouse CI 0.18,
+  shadcn 4.24, `wrangler` com versão fixa) e Redis 8.12.2, que corrige falhas de permissão e de memória, no ambiente
+  local e na VPS. O backend não tinha vulnerabilidades conhecidas.
+- A spec 006 (participação) foi pausada: será replanejada depois do app nativo, já para os dois clientes.
+
+### Removido
+
+- O kit da marca antigo (mascote sabiá, marrom e creme), substituído pela identidade "Portal".
+
 ## 2026-11-18
 
 ### Adicionado

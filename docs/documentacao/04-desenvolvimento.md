@@ -5,13 +5,21 @@
 Cada funcionalidade passa pelo [Spec Kit](https://github.com/github/spec-kit) e ganha uma pasta `specs/NNN-nome/`:
 
 1. `/speckit-specify` — escreve o `spec.md`: o quê e por quê, sem tecnologia.
-2. `/speckit-clarify` (opcional) — tira dúvidas da especificação.
+2. `/speckit-clarify` (sempre) — tira dúvidas da especificação.
 3. `/speckit-plan` — escreve o `plan.md`: como construir, conferindo a constituição.
 4. `/speckit-tasks` — escreve o `tasks.md`: a ordem de execução.
-5. `/speckit-analyze` (opcional) — confere se spec, plano e tarefas estão coerentes.
+5. `/speckit-analyze` (sempre) — confere se spec, plano e tarefas estão coerentes.
 6. `/speckit-implement` — executa as tarefas.
 
 As regras que valem para todo o projeto estão na constituição, em `.specify/memory/constitution.md`.
+
+Ferramentas de apoio ao desenvolvimento:
+
+- **Context7** (MCP do projeto, em `.mcp.json`): documentação atual das bibliotecas, consultada antes de usar ou
+  atualizar qualquer uma delas.
+- **Referências de layout**: antes de criar ou redesenhar uma tela, pesquisar referências de aplicativos (Mobbin, Page
+  Flows, Screenlane, Refero, depois Dribbble, Behance e Pinterest), sem copiar: a tela segue a marca, os mockups e a
+  acessibilidade.
 
 ## Commits
 

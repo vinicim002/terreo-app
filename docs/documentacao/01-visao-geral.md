@@ -3,8 +3,9 @@
 ## O que é o Térreo
 
 O Térreo é o app do condomínio: um lugar único onde moradores, síndico e portaria encontram tudo o que acontece no
-prédio. Ele funciona direto no celular, sem baixar nada da loja: basta abrir um link e adicionar o ícone à tela
-inicial, como um app comum (PWA).
+prédio. Hoje ele funciona direto no celular, sem baixar nada da loja: basta abrir um link e adicionar o ícone à tela
+inicial, como um app comum (PWA). Está planejado também um aplicativo nativo para iOS e Android, nas lojas (spec 007);
+o acesso pelo link continua para quem não quiser instalar.
 
 O Térreo não substitui o WhatsApp do prédio, trabalha junto com ele. Tudo o que é importante também chega pelo
 WhatsApp do condomínio, para que ninguém fique de fora, principalmente quem tem mais dificuldade com tecnologia.

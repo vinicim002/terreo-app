@@ -74,10 +74,14 @@ TS, Tailwind + shadcn/ui, next-intl pt/en/es, Vitest + Playwright) e `system-ter
 PostgreSQL, pytest, ARQ + Redis), fotos no Cloudflare R2, WhatsApp pela Evolution API atrás de serviço trocável com
 fila, Web Push (VAPID), Docker Compose + Caddy em VPS.
 
-Identidade visual (kit em `arquivos-gerais-terreo/terreo-kit/`, local): laranja `#E8590C`, branco, marrom `#7A4E35`, creme `#F4EEE2`;
-mascote sabiá-laranjeira; nome e títulos em Plus Jakarta Sans peso 800. Token `--brand` = `#E8590C` só para ícones,
-mascote e áreas grandes (branco sobre ele dá 3,58, não serve para texto); `--primary` = `#C2410C` para botões e texto
-(5,18, AA). Cores só pelos tokens de `system-terreo-app-frontend/src/theme/tokens.css` (o teste de contraste confere a marca e AA/AAA).
+Identidade visual **"Portal"** (desde 2026-12-20; kit em `arquivos-gerais-terreo/terreo-portal/`, local, com
+`LEIA-ME.md`, `previa.html` e `public/marca/cores.css`): símbolo do T em forma de portal, **sem mascote**; laranja
+`#E8590C`, petróleo `#102F35` (texto, fundo escuro, `theme-color`), menta `#B7DAD3`, marfim `#F7F5EF` (fundo claro),
+branco e laranja escuro `#B83D05` (botões com texto branco 5,66 e links sobre marfim 5,2 — AA); Plus Jakarta Sans.
+O laranja `#E8590C` é só para símbolo, ícones e áreas grandes (branco sobre ele dá 3,58, não serve para texto).
+A troca no PWA (tokens, ícones, manifesto) é feita na spec 007; até lá `system-terreo-app-frontend/src/theme/tokens.css`
+ainda tem a paleta antiga (sabiá, marrom, creme, `--primary` `#C2410C`). Cores só pelos tokens (o teste de contraste
+confere a marca e AA/AAA).
 
 Referências de design (regra do usuário): antes de criar ou redesenhar uma tela ou componente, pesquise na web
 layouts de referência e use os melhores como base. Comece pelos sites de telas de **aplicativos de celular** (Mobbin,
@@ -132,8 +136,8 @@ em `.claude/skills/speckit-*`.
   `/speckit-specify`.
 - `arquivos-gerais-terreo/terreo_telas/` — mockups: `pranchas_{1_morador,2_portaria,3_sindico}.png` e telas
   individuais `telas/NN_nome.png` (01–29 morador, 30–35 portaria, 36–42 síndico).
-- `arquivos-gerais-terreo/terreo-kit/` — kit da marca (laranja, mascote sabiá; `LEIA-ME.md` com ícones e manifest do
-  PWA; os arquivos usados ficam em `system-terreo-app-frontend/public` e `app`).
+- `arquivos-gerais-terreo/terreo-portal/` — identidade "Portal" atual (logos, símbolo, ícones de app, manifesto,
+  cores). O kit antigo do sabiá foi apagado.
 - Arquivos `*:Zone.Identifier` são lixo do WSL; ignore.
 
 ## Conceitos de domínio que atravessam o sistema

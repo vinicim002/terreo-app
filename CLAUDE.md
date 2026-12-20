@@ -79,6 +79,12 @@ mascote sabiá-laranjeira; nome e títulos em Plus Jakarta Sans peso 800. Token 
 mascote e áreas grandes (branco sobre ele dá 3,58, não serve para texto); `--primary` = `#C2410C` para botões e texto
 (5,18, AA). Cores só pelos tokens de `system-terreo-app-frontend/src/theme/tokens.css` (o teste de contraste confere a marca e AA/AAA).
 
+Referências de design (regra do usuário): antes de criar ou redesenhar uma tela ou componente, pesquise na web
+layouts de referência e use os melhores como base. Comece pelos sites de telas de **aplicativos de celular** (Mobbin,
+Page Flows, Screenlane, Pttrns, Refero, UI Sources) e complemente com Dribbble, Behance e Pinterest. Diga quais
+referências usou e o que aproveitou de cada uma. A referência inspira padrão e organização, não é copiada: a tela
+final segue os tokens e a marca do Térreo, os mockups do projeto e a acessibilidade (AA, alvos de toque ≥ 48 px).
+
 Regras de arquitetura que atravessam o código:
 - Serviços sempre com `ServiceContext.actor`; permissões só em `system-terreo-app-frontend/src/services/permissions.ts` (matriz da spec 002).
 - `crypto.randomUUID`/`crypto.subtle` não existem fora de HTTPS: use `system-terreo-app-frontend/src/lib/crypto.ts`.

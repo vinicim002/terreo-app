@@ -1,13 +1,16 @@
 <!--
 Relatório de sincronização
-- Versão: 1.2.0 → 1.2.1 (correção: pastas web/ e api/ renomeadas para system-terreo-app-frontend/ e
-  system-terreo-app-backend/)
-- Anterior: 1.1.0 → 1.2.0 (stack definida)
-- Princípio VI: stack fixa registrada (Next.js, FastAPI, PostgreSQL, ARQ/Redis, R2, Evolution API, Docker/Caddy,
-  multi-condomínio).
-- Princípio VII: ferramentas de teste (pytest, Vitest, Playwright) e isolamento entre condomínios.
-- Restrições: ordem front-end primeiro, escopo do piloto e sessão.
-- Modelos em .specify/templates/: sem mudança necessária
+- Versão: 1.2.1 → 2.0.0 (MAIOR: princípio VI redefinido — dois clientes, app nativo Expo e PWA Next.js)
+- Princípios alterados:
+  - IV. Para qualquer pessoa usar: app nas lojas (iOS e Android) e também pelo link (PWA), sem obrigar a instalar.
+  - VI. Simples e na stack combinada: interface vira "Clientes" (app Expo/React Native + PWA Next.js) com pacote
+    comum de regras, permissões, esquemas e textos; publicação pelo EAS; monorepo com mobile e pacote comum.
+  - VII. Pronto é verificado: testes de ponta a ponta também no app nativo.
+- Restrições: sessão no app em armazenamento seguro do aparelho; front-end primeiro vale para os dois clientes.
+- Seções acrescentadas/removidas: nenhuma.
+- Modelos em .specify/templates/: sem mudança necessária (genéricos).
+- Pendências: CLAUDE.md e docs/documentacao/03-arquitetura.md citam só o PWA — atualizar na spec 007;
+  ferramenta de e2e mobile, pacote comum, ordem de migração e VLibras no app ficam para a spec 007.
 -->
 
 # Constituição do Térreo
@@ -49,7 +52,8 @@ mostradas à pessoa seguem o fuso de Brasília.
 - A tela da portaria é a mais simples possível: botões grandes, ícones, pouco texto, e todo registro pode ser feito por
   voz.
 - Acessibilidade é requisito: tamanho de letra, alto contraste, leitura em voz alta, legendas, modo escuro e Libras.
-- Entrar sem senha (código pelo WhatsApp) e sem baixar app de loja (PWA instalado pelo link).
+- Entrar sem senha (código pelo WhatsApp). O app está nas lojas (iOS e Android), mas instalar não é obrigatório: o
+  mesmo uso existe pelo link (PWA), no celular ou no computador da portaria.
 
 **Por quê**: o público inclui idosos e funcionários com pouca familiaridade com tecnologia.
 
@@ -63,16 +67,23 @@ emergência chegam sempre a todos, sem respeitar preferências de notificação.
 
 ### VI. Simples e na stack combinada
 
-Stack fixa (decidida em 2026-11-15):
+Stack fixa (decidida em 2026-11-15; clientes revistos em 2026-12-20):
 
-- **Interface**: Next.js (App Router) + TypeScript como PWA, Tailwind CSS + shadcn/ui (ícones lucide), next-intl
-  (pt, en, es desde o início), Web Push padrão (VAPID), reconhecimento de voz do navegador (Web Speech API), VLibras.
-  O Next.js só renderiza telas: regras de negócio ficam no back-end, e o navegador chama a API no mesmo domínio.
+- **Clientes**: dois, com as mesmas funcionalidades e a mesma API.
+  - **App nativo** para iOS e Android em Expo (React Native) + TypeScript (`system-terreo-app-mobile/`), com
+    notificações, câmera e voz pelos recursos nativos do aparelho; publicado nas lojas pelo EAS.
+  - **PWA** em Next.js (App Router) + TypeScript (`system-terreo-app-frontend/`), Tailwind CSS + shadcn/ui (ícones
+    lucide), Web Push padrão (VAPID), reconhecimento de voz do navegador, VLibras. Continua para demonstração, acesso
+    pelo link e a portaria no computador.
+  - Regras de negócio do lado do cliente, permissões, esquemas de dados e textos (pt, en, es) ficam num **pacote
+    comum** usado pelos dois clientes, nunca duplicados. Os clientes só montam telas: as regras de negócio ficam no
+    back-end, chamado pela API.
 - **Back-end**: Python + FastAPI + SQLAlchemy + Alembic + PostgreSQL; tarefas em segundo plano e agendadas com ARQ +
   Redis; fotos no Cloudflare R2 (bucket privado, acesso só por URL assinada de curta duração).
 - **WhatsApp**: Evolution API em contêiner próprio, sempre atrás de um serviço de envio trocável e com fila (limite de
   ritmo para evitar bloqueio do número).
-- **Infraestrutura**: monorepo (`system-terreo-app-frontend/` e `system-terreo-app-backend/`), Docker Compose no desenvolvimento e na VPS, Caddy como proxy reverso
+- **Infraestrutura**: monorepo (`system-terreo-app-mobile/`, `system-terreo-app-frontend/`,
+  `system-terreo-app-backend/` e o pacote comum), Docker Compose no desenvolvimento e na VPS, Caddy como proxy reverso
   com HTTPS.
 - **Multi-condomínio desde o início**: todo dado pertence a um condomínio e toda consulta filtra por ele.
 
@@ -86,8 +97,9 @@ piloto.
 ### VII. Pronto é verificado
 
 Toda regra de negócio tem teste automatizado no back-end (pytest) cobrindo o caminho feliz, a recusa por permissão, o
-isolamento entre condomínios e os casos-limite da spec. Na interface, Vitest para componentes e serviços e Playwright
-para os fluxos principais em tela de celular. Telas são validadas pelo `quickstart.md` da spec, com os cenários escritos
+isolamento entre condomínios e os casos-limite da spec. Nos clientes, testes unitários para o pacote comum, componentes e
+serviços; Playwright para os fluxos principais do PWA em tela de celular; e uma ferramenta de ponta a ponta para
+celular nativo (escolhida no plano da spec do app) para os fluxos principais do app em iOS e Android. Telas são validadas pelo `quickstart.md` da spec, com os cenários escritos
 antes da implementação. Os comandos de teste e lint entram no `CLAUDE.md` quando o código existir.
 
 **Por quê**: o teste e o roteiro de validação são a revisão quando não há outra pessoa revisando.
@@ -98,11 +110,12 @@ antes da implementação. Os comandos de teste e lint entram no `CLAUDE.md` quan
 - A unidade é o apartamento. O síndico cadastra o apartamento e o morador responsável; só o responsável convida ou
   remove as outras pessoas do apartamento. Enquetes oficiais têm um voto por apartamento.
 - Piloto: Edifício Taquaretinga.
-- Ordem de construção: front-end primeiro. As telas usam serviços tipados com dados locais; depois os mesmos serviços
-  passam a chamar a API, sem mudar as telas.
+- Ordem de construção: front-end primeiro, nos dois clientes. As telas usam serviços tipados com dados locais; depois
+  os mesmos serviços passam a chamar a API, sem mudar as telas.
 - Escopo do piloto: todas as funcionalidades do minimundo, exceto "Ideias para o futuro".
-- A sessão fica em cookie httpOnly (Secure em produção) com token aleatório; o banco guarda só o hash. Expira após 6
-  meses sem uso e pode ser revogada.
+- A sessão usa token aleatório; o banco guarda só o hash. No PWA, o token fica em cookie httpOnly (Secure em
+  produção); no app, no armazenamento seguro do aparelho (Keychain no iOS, Keystore no Android). Expira após 6 meses
+  sem uso e pode ser revogada.
 
 ## Fluxo de trabalho
 
@@ -129,4 +142,4 @@ Esta constituição vale acima de qualquer outro guia do projeto. Todo `plan.md`
 "Verificação da constituição"; violação só entra justificada na seção de complexidade. Versão: MAIOR remove ou
 redefine princípio; MENOR acrescenta princípio ou seção; CORREÇÃO só ajusta texto.
 
-**Versão**: 1.2.1 | **Ratificada**: 2026-11-15 | **Última alteração**: 2026-12-20
+**Versão**: 2.0.0 | **Ratificada**: 2026-11-15 | **Última alteração**: 2026-12-20

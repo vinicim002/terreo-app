@@ -105,7 +105,7 @@ Nome do app: **Térreo**. Os mockups usam "Condô" e "Edifício Aurora" — igno
 
 ## Spec Kit
 
-Spec em andamento: `specs/006-participacao/` (plano, tarefas e análise prontos, implementação não iniciada: votos, apoios e indicações em lojas próprias,
+Spec **pausada**: `specs/006-participacao/` (decisão de 2026-12-20: replanejar depois do app nativo da spec 007, que vem antes — constituição 2.0.0; plano, tarefas e análise prontos para o PWA, implementação não iniciada: votos, apoios e indicações em lojas próprias,
 aprovar sugestão cria melhoria, barulho sem autor no registro, `Listing` para prestadores e comércio, pesquisa por
 trimestre, `SEED_VERSION` 6). Anterior: `specs/005-seguranca/` (implementada: `EmergencyAlert` e `GeneralAlert`, `EmergencyWatcher`
 consulta a cada 3 s e abre a tela cheia, alerta geral no grupo e no privado de todos, repetição em 2 min no `runDue`,

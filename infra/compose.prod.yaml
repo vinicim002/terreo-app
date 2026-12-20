@@ -41,7 +41,7 @@ services:
     logging: *logging
 
   redis:
-    image: redis:8-alpine
+    image: redis:8.12.2-alpine
     restart: unless-stopped
     command: redis-server --save 60 1 --maxmemory 96mb --maxmemory-policy noeviction
     volumes:

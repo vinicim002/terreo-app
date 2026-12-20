@@ -54,7 +54,7 @@ spec vai ao grupo do WhatsApp
 
 ```text
 specs/006-participacao/  spec · plan · research · data-model · quickstart · contracts/{servicos,permissoes,rotas} · tasks
-web/
+system-terreo-app-frontend/
 ├── app/  resident/{suggestions,suggestion,improvements,report-issue,noise-report,providers,local-shops,
 │         satisfaction-survey}/ · front-desk/{improvements,report-issue,providers,local-shops}/ ·
 │         manager/{suggestions,improvements,improvement/edit,issues,noise-reports,providers,local-shops,satisfaction}/

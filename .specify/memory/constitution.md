@@ -1,6 +1,8 @@
 <!--
 Relatório de sincronização
-- Versão: 1.1.0 → 1.2.0 (stack definida)
+- Versão: 1.2.0 → 1.2.1 (correção: pastas web/ e api/ renomeadas para system-terreo-app-frontend/ e
+  system-terreo-app-backend/)
+- Anterior: 1.1.0 → 1.2.0 (stack definida)
 - Princípio VI: stack fixa registrada (Next.js, FastAPI, PostgreSQL, ARQ/Redis, R2, Evolution API, Docker/Caddy,
   multi-condomínio).
 - Princípio VII: ferramentas de teste (pytest, Vitest, Playwright) e isolamento entre condomínios.
@@ -70,7 +72,7 @@ Stack fixa (decidida em 2026-11-15):
   Redis; fotos no Cloudflare R2 (bucket privado, acesso só por URL assinada de curta duração).
 - **WhatsApp**: Evolution API em contêiner próprio, sempre atrás de um serviço de envio trocável e com fila (limite de
   ritmo para evitar bloqueio do número).
-- **Infraestrutura**: monorepo (`web/` e `api/`), Docker Compose no desenvolvimento e na VPS, Caddy como proxy reverso
+- **Infraestrutura**: monorepo (`system-terreo-app-frontend/` e `system-terreo-app-backend/`), Docker Compose no desenvolvimento e na VPS, Caddy como proxy reverso
   com HTTPS.
 - **Multi-condomínio desde o início**: todo dado pertence a um condomínio e toda consulta filtra por ele.
 
@@ -127,4 +129,4 @@ Esta constituição vale acima de qualquer outro guia do projeto. Todo `plan.md`
 "Verificação da constituição"; violação só entra justificada na seção de complexidade. Versão: MAIOR remove ou
 redefine princípio; MENOR acrescenta princípio ou seção; CORREÇÃO só ajusta texto.
 
-**Versão**: 1.2.0 | **Ratificada**: 2026-11-15 | **Última alteração**: 2026-11-15
+**Versão**: 1.2.1 | **Ratificada**: 2026-11-15 | **Última alteração**: 2026-12-20

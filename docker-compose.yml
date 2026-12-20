@@ -22,51 +22,51 @@ services:
       retries: 10
 
   api:
-    build: ./api
+    build: ./system-terreo-app-backend
     env_file: .env
     command: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload
     ports: ["8100:8100"]
-    volumes: [./api/app:/app/app, ./api/alembic:/app/alembic, ./api/tests:/app/tests]
+    volumes: [./system-terreo-app-backend/app:/app/app, ./system-terreo-app-backend/alembic:/app/alembic, ./system-terreo-app-backend/tests:/app/tests]
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_healthy }
 
   worker:
-    build: ./api
+    build: ./system-terreo-app-backend
     env_file: .env
     command: uv run --no-sync arq app.worker.WorkerSettings
-    volumes: [./api/app:/app/app]
+    volumes: [./system-terreo-app-backend/app:/app/app]
     depends_on:
       redis: { condition: service_healthy }
 
   web:
     build:
-      context: ./web
+      context: ./system-terreo-app-frontend
       dockerfile: Dockerfile.dev
     env_file: .env
     environment:
       WATCHPACK_POLLING: "true"
     ports: ["3100:3100"]
-    working_dir: /repo/web
+    working_dir: /repo/system-terreo-app-frontend
     volumes:
       # Repositório inteiro só para leitura: o painel /dev lê docs/, specs/ e o git (T080).
       - .:/repo:ro
-      - ./web:/repo/web
+      - ./system-terreo-app-frontend:/repo/system-terreo-app-frontend
       # node_modules e .next da imagem (volumes anônimos, recriados com --renew-anon-volumes).
-      - /repo/web/node_modules
-      - /repo/web/.next
+      - /repo/system-terreo-app-frontend/node_modules
+      - /repo/system-terreo-app-frontend/.next
     depends_on: [api]
 
   # Testes de ponta a ponta (Playwright com Chromium e WebKit). Só sobe com `make e2e`.
   e2e:
     image: mcr.microsoft.com/playwright:v1.65.1-noble
     profiles: [e2e]
-    working_dir: /repo/web
+    working_dir: /repo/system-terreo-app-frontend
     environment:
       E2E_BASE_URL: ${E2E_BASE_URL:-http://web:3100}
       CI: "1"
     volumes:
-      # Usa o node_modules do próprio repositório (Linux): rode `npm ci` em web/ antes.
+      # Usa o node_modules do próprio repositório (Linux): rode `npm ci` em system-terreo-app-frontend/ antes.
       - .:/repo
     ipc: host
     depends_on: [web]

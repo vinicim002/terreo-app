@@ -55,10 +55,10 @@ Celular (PWA Next.js) ──HTTPS──> Caddy ──> /       Next.js (telas)
 ## Comunicação: horários e canais (spec 003)
 
 - **Tarefas com horário sem servidor.** Publicar um aviso agendado, mandar o lembrete da véspera (avisos e reuniões) e
-  encerrar enquetes vencidas ficam numa função só, `runDue` (`web/src/services/due.ts`). Ela confere o que já venceu
+  encerrar enquetes vencidas ficam numa função só, `runDue` (`system-terreo-app-frontend/src/services/due.ts`). Ela confere o que já venceu
   sempre que alguém abre o app ou uma lista, não repete o que já fez e roda uma de cada vez. Os testes controlam o
   relógio. **Na Etapa 3**, a mesma lógica vira tarefa agendada do ARQ no servidor.
-- **Quem recebe o quê.** Todo envio passa por `notify` (`web/src/services/notify.ts`): uma notificação no app por
+- **Quem recebe o quê.** Todo envio passa por `notify` (`system-terreo-app-frontend/src/services/notify.ts`): uma notificação no app por
   pessoa, conforme as preferências; **uma** mensagem no grupo do WhatsApp para assuntos gerais (avisos, reuniões,
   enquetes), nunca cópia no privado; o privado é só para assuntos pessoais (entregas, visitantes) e emergências, que
   ignoram as preferências. Hoje as mensagens ficam na caixa de saída simulada do painel `/dev`; na Etapa 3, `notify` vira
@@ -120,8 +120,8 @@ alguém se muda ou troca de celular.
 
 ## Bandeiras
 
-Bandeiras são emojis (`web/src/phone/Flag.tsx`). No Windows, que não os desenha, o `country-flag-emoji-polyfill`
-carrega a fonte "Twemoji Country Flags" de `web/public/fonts/` (78 KB, sem site externo, guardada para uso sem
+Bandeiras são emojis (`system-terreo-app-frontend/src/phone/Flag.tsx`). No Windows, que não os desenha, o `country-flag-emoji-polyfill`
+carrega a fonte "Twemoji Country Flags" de `system-terreo-app-frontend/public/fonts/` (78 KB, sem site externo, guardada para uso sem
 internet). Arte do Twemoji sob CC BY 4.0, com crédito nos Ajustes e no README.
 
 ## Identidade visual
@@ -134,7 +134,7 @@ internet). Arte do Twemoji sob CC BY 4.0, com crédito nos Ajustes e no README.
 - No tema escuro, o fundo é um marrom bem escuro e os textos são creme; o alto contraste escurece o laranja
   (`#9A3412`) para chegar a AAA.
 - O mascote colorido aparece só em telas grandes (boas-vindas), como pede o kit.
-- Cores só pelos tokens de `web/src/theme/tokens.css`; um teste automático confere as cores da marca e o contraste.
+- Cores só pelos tokens de `system-terreo-app-frontend/src/theme/tokens.css`; um teste automático confere as cores da marca e o contraste.
 
 ## Portas locais
 
@@ -155,21 +155,21 @@ Interface 3100, API 8100, PostgreSQL 5440, Redis 6390 (sem colidir com os outros
 |---|---|
 | `README.md` | Apresentação rápida do projeto. |
 | `CLAUDE.md` | Orientações para o Claude Code trabalhar no repositório. |
-| `web/app/` | Rotas da interface: escolha de perfil, `/resident`, `/front-desk`, `/manager`, `/settings` e o painel `/dev`. |
-| `web/src/navigation/screens.ts` | Catálogo único de telas: gera rotas, barra de baixo, "Mais" e "Todos os serviços". |
-| `web/src/services/` | Serviços de dados: contratos, esquemas, permissões (`permissions.ts`), entrada (`auth.ts`), pessoas e apartamentos (`household.ts`), avisos (`notices.ts`), enquetes (`polls.ts`), reuniões e agenda (`meetings.ts`), notificações (`notifications.ts`, `notify.ts`), tarefas com horário (`due.ts`), portaria (`deliveries.ts`, `front-desk.ts`, `front-desk-shared.ts`, `parse-delivery.ts`), segurança (`emergency.ts`, `general-alert.ts`, `contacts.ts`, `security-shared.ts`, `dialable.ts`), IndexedDB, memória e dados de exemplo (`local/seed.ts`, `local/seed-communication.ts`, `local/seed-front-desk.ts`, `local/seed-security.ts`). |
-| `web/src/components/` | Telas e peças: `notices/`, `polls/`, `agenda/`, `meetings/`, `notifications/` e `comm/` (comunicação); `deliveries/`, `desk/`, `visitors/`, `travel/`, `staff/`, `memos/`, `lostfound/` (portaria); `security/` e `contacts/` (segurança), além das de cadastro, perfil, síndico e portaria. |
-| `web/src/auth/` | Sessão do aparelho, guarda de acesso e o atalho de testes (só em desenvolvimento e demonstração). |
-| `web/src/voice/` | Ditar: reconhecimento de fala do aparelho e o botão de microfone. |
-| `web/src/phone/` · `web/src/photo/` · `web/src/lib/crypto.ts` | Celular por país, redução da foto e criptografia que funciona também fora de HTTPS. |
-| `web/app/login/` · `welcome/` · `rules-accept/` · `choose-role/` | Entrada, primeiro acesso e escolha de papel. |
-| `web/src/preferences/` | Idioma, tema, alto contraste e tamanho de letra, aplicados antes da primeira pintura. |
-| `web/src/theme/tokens.css` | Cores das quatro aparências (claro, escuro e cada um com alto contraste). |
-| `web/messages/` | Textos em português, inglês e espanhol. |
-| `web/sw.ts` · `web/scripts/` | Service worker (uso sem internet) e scripts de build. |
-| `web/tests/` | Testes unitários (Vitest) e de ponta a ponta (Playwright). |
-| `api/app/` | API em FastAPI (`/api/health`), configuração e worker do ARQ. |
-| `api/alembic/` | Migrações do banco. |
+| `system-terreo-app-frontend/app/` | Rotas da interface: escolha de perfil, `/resident`, `/front-desk`, `/manager`, `/settings` e o painel `/dev`. |
+| `system-terreo-app-frontend/src/navigation/screens.ts` | Catálogo único de telas: gera rotas, barra de baixo, "Mais" e "Todos os serviços". |
+| `system-terreo-app-frontend/src/services/` | Serviços de dados: contratos, esquemas, permissões (`permissions.ts`), entrada (`auth.ts`), pessoas e apartamentos (`household.ts`), avisos (`notices.ts`), enquetes (`polls.ts`), reuniões e agenda (`meetings.ts`), notificações (`notifications.ts`, `notify.ts`), tarefas com horário (`due.ts`), portaria (`deliveries.ts`, `front-desk.ts`, `front-desk-shared.ts`, `parse-delivery.ts`), segurança (`emergency.ts`, `general-alert.ts`, `contacts.ts`, `security-shared.ts`, `dialable.ts`), IndexedDB, memória e dados de exemplo (`local/seed.ts`, `local/seed-communication.ts`, `local/seed-front-desk.ts`, `local/seed-security.ts`). |
+| `system-terreo-app-frontend/src/components/` | Telas e peças: `notices/`, `polls/`, `agenda/`, `meetings/`, `notifications/` e `comm/` (comunicação); `deliveries/`, `desk/`, `visitors/`, `travel/`, `staff/`, `memos/`, `lostfound/` (portaria); `security/` e `contacts/` (segurança), além das de cadastro, perfil, síndico e portaria. |
+| `system-terreo-app-frontend/src/auth/` | Sessão do aparelho, guarda de acesso e o atalho de testes (só em desenvolvimento e demonstração). |
+| `system-terreo-app-frontend/src/voice/` | Ditar: reconhecimento de fala do aparelho e o botão de microfone. |
+| `system-terreo-app-frontend/src/phone/` · `system-terreo-app-frontend/src/photo/` · `system-terreo-app-frontend/src/lib/crypto.ts` | Celular por país, redução da foto e criptografia que funciona também fora de HTTPS. |
+| `system-terreo-app-frontend/app/login/` · `welcome/` · `rules-accept/` · `choose-role/` | Entrada, primeiro acesso e escolha de papel. |
+| `system-terreo-app-frontend/src/preferences/` | Idioma, tema, alto contraste e tamanho de letra, aplicados antes da primeira pintura. |
+| `system-terreo-app-frontend/src/theme/tokens.css` | Cores das quatro aparências (claro, escuro e cada um com alto contraste). |
+| `system-terreo-app-frontend/messages/` | Textos em português, inglês e espanhol. |
+| `system-terreo-app-frontend/sw.ts` · `system-terreo-app-frontend/scripts/` | Service worker (uso sem internet) e scripts de build. |
+| `system-terreo-app-frontend/tests/` | Testes unitários (Vitest) e de ponta a ponta (Playwright). |
+| `system-terreo-app-backend/app/` | API em FastAPI (`/api/health`), configuração e worker do ARQ. |
+| `system-terreo-app-backend/alembic/` | Migrações do banco. |
 | `docker-compose.yml` · `Makefile` · `.env.example` | Ambiente local e comandos. |
 | `docs/documentacao/` | Fonte desta documentação, em Markdown, um arquivo por capítulo. |
 | `docs/backlog.md` | Plano de desenvolvimento: etapas e o que falta fazer. |

@@ -51,7 +51,7 @@ Requisitos: Docker com Docker Compose, Node.js 26 e [uv](https://docs.astral.sh/
 
 ```
 cp .env.example .env        # valores de desenvolvimento, sem segredos
-cd web && npm ci && cd ..   # node_modules da interface (também usado pelos testes e2e)
+cd system-terreo-app-frontend && npm ci && cd ..   # node_modules da interface (também usado pelos testes e2e)
 make dev                    # docker compose up --build -d --renew-anon-volumes
 ```
 
@@ -78,9 +78,9 @@ Para abrir o ambiente de desenvolvimento no celular pela rede, coloque o IP da m
 Rodar um teste só:
 
 ```
-cd web && npx vitest run tests/unit/screens.test.ts
+cd system-terreo-app-frontend && npx vitest run tests/unit/screens.test.ts
 docker compose --profile e2e run --rm e2e npx playwright test tests/e2e/navigation.spec.ts --project=pixel-7
-cd api && uv run pytest tests/test_health.py::test_health_ok
+cd system-terreo-app-backend && uv run pytest tests/test_health.py::test_health_ok
 ```
 
 ## Versões do app
@@ -91,7 +91,7 @@ cd api && uv run pytest tests/test_health.py::test_health_ok
 - `demo` — demonstração publicável: escolha de perfil, faixa "Demonstração", só dados fictícios, sem painel.
 - `real` — versão dos moradores; até o login (Etapa 2), mostra "Entrada em breve".
 
-`npm run build:demo` (em `web/`) gera a demonstração em `web/out/`: arquivos estáticos com o service worker, que
+`npm run build:demo` (em `system-terreo-app-frontend/`) gera a demonstração em `system-terreo-app-frontend/out/`: arquivos estáticos com o service worker, que
 guarda todas as telas para uso sem internet.
 
 ## Publicar

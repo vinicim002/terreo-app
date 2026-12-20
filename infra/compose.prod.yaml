@@ -54,7 +54,7 @@ services:
     logging: *logging
 
   api:
-    build: ../api
+    build: ../system-terreo-app-backend
     image: terreo-api:latest
     restart: unless-stopped
     environment: *api-env

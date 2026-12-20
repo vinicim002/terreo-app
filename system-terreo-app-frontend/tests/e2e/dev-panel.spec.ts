@@ -55,7 +55,9 @@ test.describe("painel de desenvolvimento", () => {
 
   test("rotas internas recusam caminhos fora de docs/ e specs/", async ({ request }) => {
     expect((await request.get("/dev/api/file/?path=../.env")).status()).toBe(400)
-    expect((await request.get("/dev/api/file/?path=web/package.json")).status()).toBe(400)
+    expect(
+      (await request.get("/dev/api/file/?path=system-terreo-app-frontend/package.json")).status(),
+    ).toBe(400)
     expect((await request.get("/dev/api/file/?path=docs/nao-existe.md")).status()).toBe(404)
     const ok = await request.get("/dev/api/file/?path=docs/backlog.md")
     expect(ok.status()).toBe(200)

@@ -1,4 +1,4 @@
-# Cabeçalhos do Cloudflare Pages (web/public/_headers vai para web/out/).
+# Cabeçalhos do Cloudflare Pages (system-terreo-app-frontend/public/_headers vai para system-terreo-app-frontend/out/).
 # X-Robots-Tag: o piloto fica fora dos buscadores por enquanto.
 /*
   X-Content-Type-Options: nosniff

@@ -38,7 +38,7 @@ describe("validação do caminho dos documentos", () => {
     "docs\\backlog.md",
     ".env",
     "docs/backlog.txt",
-    "web/package.json",
+    "system-terreo-app-frontend/package.json",
     "arquivos-gerais-terreo/minimundo-terreo.md",
     "CLAUDE.md",
     "",

@@ -14,7 +14,7 @@ import {
 
 const run = promisify(execFile)
 
-/** Raiz do repositório: a pasta acima de web/. */
+/** Raiz do repositório: a pasta acima de system-terreo-app-frontend/. */
 export const REPO_ROOT = resolve(process.cwd(), "..")
 
 export interface DocFile {

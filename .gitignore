@@ -1,7 +1,5 @@
 # Material interno (requisitos, telas e kit da marca) — não versionar por enquanto
 arquivos-gerais-terreo/
-# Kit da marca original (os arquivos usados ficam em web/public e web/app)
-terreo-kit/
 
 # Segredos e variáveis de ambiente
 .env
@@ -44,15 +42,15 @@ Thumbs.db
 .vscode/
 
 # Builds e relatórios da interface e da API
-web/out/
-web/.next/
-web/.lighthouseci/
-web/playwright-report/
-web/test-results/
-api/.venv/
+system-terreo-app-frontend/out/
+system-terreo-app-frontend/.next/
+system-terreo-app-frontend/.lighthouseci/
+system-terreo-app-frontend/playwright-report/
+system-terreo-app-frontend/test-results/
+system-terreo-app-backend/.venv/
 .pytest_cache/
 .ruff_cache/
-web/out-real/
+system-terreo-app-frontend/out-real/
 
 # Produção (VPS): segredos e cópias do banco nunca vão para o git.
 infra/.env

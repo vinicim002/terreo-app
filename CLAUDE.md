@@ -29,63 +29,77 @@ leia antes de especificar, planejar ou implementar.
 `make` pode não estar instalado (`sudo apt install make`); os equivalentes diretos estão em
 `docs/documentacao/04-desenvolvimento.md`.
 
-- Ambiente: `cp .env.example .env`, `cd web && npm ci`, `make dev` (= `docker compose up --build -d --renew-anon-volumes`).
+- Ambiente: `cp .env.example .env`, `cd system-terreo-app-frontend && npm ci`, `make dev` (= `docker compose up --build -d --renew-anon-volumes`).
   Interface http://localhost:3100, painel `/dev`, API `/api/health`.
 - Testes: `make test` (Vitest + pytest), `make lint` (ESLint, Prettier, tsc, Ruff), `make e2e` (Playwright no contêiner
   `mcr.microsoft.com/playwright`, contra o `make dev`), `make e2e-build` (testes `@build`: PWA, sem internet,
   atualização, demonstração), `make perf` (Lighthouse).
-- Um teste só: `cd web && npx vitest run tests/unit/<arquivo>`;
+- Um teste só: `cd system-terreo-app-frontend && npx vitest run tests/unit/<arquivo>`;
   `docker compose --profile e2e run --rm e2e npx playwright test tests/e2e/<arquivo> --project=pixel-7`;
-  `cd api && uv run pytest tests/<arquivo>::<teste>`.
-- Build: `cd web && npm run build:demo` (exportação estática em `web/out/` + service worker).
-- Depois de criar rotas novas, rode `cd web && npx next typegen` para atualizar os tipos `PageProps`/`LayoutProps`.
+  `cd system-terreo-app-backend && uv run pytest tests/<arquivo>::<teste>`.
+- Build: `cd system-terreo-app-frontend && npm run build:demo` (exportação estática em `system-terreo-app-frontend/out/` + service worker).
+- Depois de criar rotas novas, rode `cd system-terreo-app-frontend && npx next typegen` para atualizar os tipos `PageProps`/`LayoutProps`.
 - Os testes e2e rodam com o navegador em `pt-BR`; o app detecta o idioma do aparelho.
 - E2e entram com `signInAs(page, "responsible" | "family" | "pending" | "front-desk" | "manager")` de
-  `web/tests/e2e/helpers.ts` (usa `window.__terreoDev`, só em dev/demo). Espere a página carregar dados antes de digitar
+  `system-terreo-app-frontend/tests/e2e/helpers.ts` (usa `window.__terreoDev`, só em dev/demo). Espere a página carregar dados antes de digitar
   (ex.: `toBeEditable()` ou um contador visível): o que é digitado antes da hidratação se perde.
-- Build da versão real: `cd web && npm run build:real` (`out-real/`) + `make e2e-build-real` (testes `@build-real`).
+- Build da versão real: `cd system-terreo-app-frontend && npm run build:real` (`out-real/`) + `make e2e-build-real` (testes `@build-real`).
 - Testes unitários dos serviços: `tests/unit/auth-helpers.ts` (`setup()` com relógio controlado, `signIn()`).
 
 ## Publicação
 
-Demonstração no Cloudflare Workers com arquivos estáticos (`terreo.v2n.tech`, raiz `web`, `npm run build:demo` +
-`npx wrangler deploy`, `web/wrangler.jsonc`; `web/worker/index.js` repassa `/api/*` para `API_ORIGIN`) e API numa VPS compartilhada, em `~/terreo`
+Demonstração no Cloudflare Workers com arquivos estáticos (`terreo.v2n.tech`, raiz `system-terreo-app-frontend`, `npm run build:demo` +
+`npx wrangler deploy`, `system-terreo-app-frontend/wrangler.jsonc`; `system-terreo-app-frontend/worker/index.js` repassa `/api/*` para `API_ORIGIN`) e API numa VPS compartilhada, em `~/terreo`
 (projeto Compose `terreo-prod`, `infra/compose.prod.yaml`, sem portas publicadas, Cloudflare Tunnel próprio
 `terreo-api.v2n.tech`). Nunca mexer em nada fora de `~/terreo` na VPS. Passo a passo: `docs/documentacao/05-publicacao.md`.
 
-## Next.js 16 (leia `web/AGENTS.md`)
+## Next.js 16 (leia `system-terreo-app-frontend/AGENTS.md`)
 
-Esta versão difere do que você conhece: consulte `web/node_modules/next/dist/docs/` antes de usar APIs do Next.
+Esta versão difere do que você conhece: consulte `system-terreo-app-frontend/node_modules/next/dist/docs/` antes de usar APIs do Next.
 Já verificado: `output: 'export'` não aceita rewrites nem route handlers dinâmicos (nem no `next dev`), por isso só é
 ligado no build; `allowedDevOrigins` precisa incluir `web` (contêiner dos testes); `cacheComponents` fica desligado.
 Arquivos `*.dev.tsx` não podem usar os tipos gerados `PageProps`/`LayoutProps` (não existem no build).
 
+## Documentação das bibliotecas (Context7)
+
+O MCP `context7` (em `.mcp.json`) traz a documentação atual das bibliotecas: consulte-o antes de usar ou atualizar
+API de qualquer biblioteca ou framework (FastAPI, SQLAlchemy, Alembic, ARQ, next-intl, Serwist, Tailwind, shadcn/ui,
+Playwright, Vitest etc.), pedindo a versão que está no `package-lock.json` / `uv.lock`. Para o Next.js, a fonte
+primeira continua sendo `system-terreo-app-frontend/node_modules/next/dist/docs/` (é a versão instalada).
+
 ## Estado atual e stack
 
-Stack na constituição (princípio VI) e em `docs/documentacao/03-arquitetura.md`: monorepo `web/` (Next.js App Router +
-TS, Tailwind + shadcn/ui, next-intl pt/en/es, Vitest + Playwright) e `api/` (FastAPI, SQLAlchemy, Alembic,
+Stack na constituição (princípio VI) e em `docs/documentacao/03-arquitetura.md`: monorepo `system-terreo-app-frontend/` (Next.js App Router +
+TS, Tailwind + shadcn/ui, next-intl pt/en/es, Vitest + Playwright) e `system-terreo-app-backend/` (FastAPI, SQLAlchemy, Alembic,
 PostgreSQL, pytest, ARQ + Redis), fotos no Cloudflare R2, WhatsApp pela Evolution API atrás de serviço trocável com
 fila, Web Push (VAPID), Docker Compose + Caddy em VPS.
 
-Identidade visual (kit em `terreo-kit/`, local): laranja `#E8590C`, branco, marrom `#7A4E35`, creme `#F4EEE2`;
+Identidade visual (kit em `arquivos-gerais-terreo/terreo-kit/`, local): laranja `#E8590C`, branco, marrom `#7A4E35`, creme `#F4EEE2`;
 mascote sabiá-laranjeira; nome e títulos em Plus Jakarta Sans peso 800. Token `--brand` = `#E8590C` só para ícones,
 mascote e áreas grandes (branco sobre ele dá 3,58, não serve para texto); `--primary` = `#C2410C` para botões e texto
-(5,18, AA). Cores só pelos tokens de `web/src/theme/tokens.css` (o teste de contraste confere a marca e AA/AAA).
+(5,18, AA). Cores só pelos tokens de `system-terreo-app-frontend/src/theme/tokens.css` (o teste de contraste confere a marca e AA/AAA).
 
 Regras de arquitetura que atravessam o código:
-- Serviços sempre com `ServiceContext.actor`; permissões só em `web/src/services/permissions.ts` (matriz da spec 002).
-- `crypto.randomUUID`/`crypto.subtle` não existem fora de HTTPS: use `web/src/lib/crypto.ts`.
+- Serviços sempre com `ServiceContext.actor`; permissões só em `system-terreo-app-frontend/src/services/permissions.ts` (matriz da spec 002).
+- `crypto.randomUUID`/`crypto.subtle` não existem fora de HTTPS: use `system-terreo-app-frontend/src/lib/crypto.ts`.
 - Next.js só renderiza telas; regra de negócio fica no FastAPI, chamado pelo navegador em `/api` no mesmo domínio.
 - Front-end primeiro: telas consomem serviços tipados com dados locais, trocados depois pela API sem mudar as telas.
 - Multi-condomínio: todo dado tem condomínio e toda consulta filtra por ele (testar o isolamento).
 - Envios (WhatsApp, push) sempre pela fila ARQ, nunca direto da rota.
+
+Onde a regra de negócio está **hoje** (antes da Etapa 3): a API FastAPI só tem `/api/health`; tudo roda no navegador.
+Telas → hooks (`system-terreo-app-frontend/src/hooks/data.ts`, `system-terreo-app-frontend/src/auth/session.ts`) → `getServices()` (`system-terreo-app-frontend/src/services/index.ts`) →
+`createServices` (`services/core.ts`, contrato em `services/contracts.ts`) sobre um `Repository` (`services/base.ts`):
+IndexedDB em `services/local/` ou memória em `services/memory/` quando o IndexedDB falha. Dados de exemplo em
+`services/local/seed*.ts`, recriados quando `SEED_VERSION` muda — suba-o ao mudar lojas ou dados de exemplo.
+WhatsApp, push e o relógio de tarefas (`runDue`) são simulados nesse mesmo serviço e acionáveis pelo `/dev`.
 
 Nome do app: **Térreo**. Os mockups usam "Condô" e "Edifício Aurora" — ignore esses nomes; o prédio piloto é o
 **Edifício Taquaretinga**.
 
 ## Spec Kit
 
-Spec em andamento: `specs/006-participacao/` (plano pronto: votos, apoios e indicações em lojas próprias,
+Spec em andamento: `specs/006-participacao/` (plano, tarefas e análise prontos, implementação não iniciada: votos, apoios e indicações em lojas próprias,
 aprovar sugestão cria melhoria, barulho sem autor no registro, `Listing` para prestadores e comércio, pesquisa por
 trimestre, `SEED_VERSION` 6). Anterior: `specs/005-seguranca/` (implementada: `EmergencyAlert` e `GeneralAlert`, `EmergencyWatcher`
 consulta a cada 3 s e abre a tela cheia, alerta geral no grupo e no privado de todos, repetição em 2 min no `runDue`,
@@ -97,7 +111,7 @@ com sugestões, `SEED_VERSION` 3 relativo a `now`). Anterior: `specs/002-acesso-
 matriz de permissões em `contracts/permissoes.md` conferida nos serviços, código e sessão simulados no aparelho,
 `libphonenumber-js`, `SEED_VERSION` 2). Anterior: `specs/001-base-do-app/` (implementada) (plano em `plan.md`; decisões em `research.md`: Next.js com exportação
 estática, next-intl sem idioma na URL, preferências aplicadas antes da pintura via atributos `data-*`, Serwist sobre
-`web/out/`, serviços tipados sobre IndexedDB, painel `/dev` só em `next dev` via `pageExtensions` `.dev.tsx`,
+`system-terreo-app-frontend/out/`, serviços tipados sobre IndexedDB, painel `/dev` só em `next dev` via `pageExtensions` `.dev.tsx`,
 `NEXT_PUBLIC_APP_MODE` = dev|demo|real, demonstração no Cloudflare Pages, portas web 3100 / api 8100 / db 5440 /
 redis 6390).
 
@@ -112,8 +126,8 @@ em `.claude/skills/speckit-*`.
   `/speckit-specify`.
 - `arquivos-gerais-terreo/terreo_telas/` — mockups: `pranchas_{1_morador,2_portaria,3_sindico}.png` e telas
   individuais `telas/NN_nome.png` (01–29 morador, 30–35 portaria, 36–42 síndico).
-- `terreo-kit/` — kit da marca atual (laranja, mascote sabiá; `LEIA-ME.md` com ícones e manifest do PWA). O kit azul
-  antigo em `arquivos-gerais-terreo/terreo-kit/` não vale mais.
+- `arquivos-gerais-terreo/terreo-kit/` — kit da marca (laranja, mascote sabiá; `LEIA-ME.md` com ícones e manifest do
+  PWA; os arquivos usados ficam em `system-terreo-app-frontend/public` e `app`).
 - Arquivos `*:Zone.Identifier` são lixo do WSL; ignore.
 
 ## Conceitos de domínio que atravessam o sistema

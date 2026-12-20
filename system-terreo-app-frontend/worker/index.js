@@ -1,7 +1,7 @@
 // Worker do Térreo no Cloudflare (Workers com arquivos estáticos): entrega as telas de `out/` e repassa /api/* para a
 // API na VPS, que só é alcançável pelo Cloudflare Tunnel (API_ORIGIN, ex.: https://terreo-api.v2n.tech). Assim o
 // navegador fala sempre com o mesmo domínio (constituição: FastAPI em /api no mesmo domínio; cookie sem CORS).
-// Configuração: web/wrangler.jsonc (o Worker só roda primeiro em /api/*; o resto vem direto dos arquivos).
+// Configuração: system-terreo-app-frontend/wrangler.jsonc (o Worker só roda primeiro em /api/*; o resto vem direto dos arquivos).
 
 export async function proxyApi(request, env) {
   if (!env.API_ORIGIN) return new Response("API_ORIGIN não configurado", { status: 503 })
